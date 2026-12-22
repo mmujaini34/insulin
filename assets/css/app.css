@@ -10,14 +10,14 @@ h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1.4}
 .aw-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ---- first screen ---- */
-.top{background:url(../img/ridges.svg) center bottom/max(100%,1000px) auto no-repeat,url(../img/stars.svg) center top/600px auto,linear-gradient(#14113F,#2B2674 62%,#6A3F92)}
+.top{background:url(../img/chain.svg) center bottom 14px/max(100%,900px) auto no-repeat,linear-gradient(#0A1730,#15346B)}
 .top{position:relative;color:#fff}.top :focus-visible{outline-color:var(--sun)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.brand{line-height:1.5}.brand strong{display:block;font-size:17px;font-weight:700}.brand span{display:block;font-size:13px;color:#D3D1F2}
-.langs{display:flex}.lang-btn{min-height:44px;padding:4px 10px;border:0;background:none;color:#D3D1F2;font-size:14.5px}.lang-btn.active{color:#fff;font-weight:600;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--sun)}
+.brand{line-height:1.5}.brand strong{display:block;font-size:17px;font-weight:700}.brand span{display:block;font-size:13px;color:#CFDAEC}
+.langs{display:flex}.lang-btn{min-height:44px;padding:4px 10px;border:0;background:none;color:#CFDAEC;font-size:14.5px}.lang-btn.active{color:#fff;font-weight:600;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--sun)}
 .hero{display:grid;gap:32px;padding-block:20px 0}
 .hero h1{max-width:13em;font-size:clamp(34px,6vw,62px);font-weight:700;line-height:1.3;text-wrap:balance}
-.hero-copy>p{max-width:34em;margin-top:12px;color:#E4E3F8;font-size:17px}
+.hero-copy>p{max-width:34em;margin-top:12px;color:#E2E9F4;font-size:17px}
 .aw-tools{position:relative;z-index:5;max-width:600px;margin-top:22px;scroll-margin-top:12px}
 .aw-search{display:flex;align-items:center;gap:10px;padding-inline:18px;border-radius:30px;background:#fff;color:var(--ink)}
 .aw-search:focus-within{outline:3px solid var(--sun);outline-offset:3px}.aw-search svg{flex:none;width:22px;fill:none;stroke:var(--night);stroke-width:2.2;stroke-linecap:round}
@@ -26,15 +26,15 @@ h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1.4}
 .aw-results{position:absolute;inset-inline:0;top:66px;max-height:min(56vh,430px);overflow:auto;padding:8px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(15,12,60,.4)}
 .aw-results button{display:block;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;text-align:start;line-height:1.6}.aw-results button:is(:hover,:focus-visible){background:var(--ground)}
 .aw-results b{display:block;font-weight:600}.aw-results span{color:var(--soft);font-size:13.5px}.aw-none{padding:16px}
-.aw-quick{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}.aw-quick button{min-height:44px;padding:0;border:0;background:none;color:#fff;font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:#8F8BD6;text-underline-offset:7px}.aw-quick button:hover{text-decoration-color:var(--sun)}
+.aw-quick{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}.aw-quick button{min-height:44px;padding:0;border:0;background:none;color:#fff;font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:#8AA5D0;text-underline-offset:7px}.aw-quick button:hover{text-decoration-color:var(--sun)}
 
 /* The meter: a working glucose meter, its strip runs off the bottom of the header */
-.meter{position:relative;z-index:1;width:min(320px,100%);margin:0 auto 80px;padding:24px 24px 28px;border-radius:44px 44px 92px 92px;background:#F7F7FC;color:var(--ink);text-align:center;box-shadow:inset 0 -10px 0 #D3D5EA}
+.meter{position:relative;z-index:1;width:min(320px,100%);margin:0 auto 80px;padding:24px 24px 28px;border-radius:44px 44px 92px 92px;background:#F8FAFC;color:var(--ink);text-align:center;box-shadow:inset 0 -10px 0 #CDD5E2}
 .meter h2{font-size:21px}.meter p{margin:12px auto 0;max-width:15em;color:var(--soft);font-size:13.5px;line-height:1.7}
 .lcd{margin-top:12px;border:6px solid var(--ink);border-radius:20px;background:var(--lcd)}
 .lcd input{display:block;width:100%;height:104px;padding:0;border:0;border-radius:14px;background:none;font-size:68px;font-weight:600;line-height:1;text-align:center}.lcd input::placeholder{color:#7E9F88;font-weight:300}.lcd input:focus-visible{outline:0}.lcd:focus-within{outline:4px solid var(--focus);outline-offset:3px}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;padding:0;border:0}.keys label{position:relative;display:grid}.keys input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.keys span{display:grid;place-items:center;min-height:44px;border-radius:22px;background:#DEE0F0;font-size:14px;font-weight:600}.keys input:checked+span{background:var(--ink);color:#fff}.keys input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.keys span{display:grid;place-items:center;min-height:44px;border-radius:22px;background:#DDE3ED;font-size:14px;font-weight:600}.keys input:checked+span{background:var(--ink);color:#fff}.keys input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 .meter button{width:100%;min-height:58px;border:0;border-radius:29px;background:var(--sun);font-size:19px;font-weight:700}.meter button:hover{background:#FFD16B}.meter :focus-visible{outline-color:var(--focus)}
 .strip{position:absolute;z-index:-1;top:100%;left:50%;width:46px;height:80px;transform:translateX(-50%);background:linear-gradient(#fff 0 60%,#B9BCD9 60% 64%,#fff 64%)}
 
