@@ -12,6 +12,7 @@
   <link rel="preload" href="./assets/fonts/readex-arabic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./assets/fonts/fonts.css" />
   <link rel="stylesheet" href="./assets/css/anwar-calc.css" />
+  <link rel="stylesheet" href="./assets/css/anwar-install.css" />
   <link rel="stylesheet" href="./assets/css/app.css" />
   <script src="./assets/js/anwar-config.js"></script>
 </head>
@@ -42,6 +43,7 @@
     <main>
       <section class="wrap rack" aria-labelledby="rackT">
         <h2 id="rackT" data-i18n="rackTitle">اختر الموضوع</h2>
+        <p class="rack-hint" data-i18n="rackHint">اضغط على القلم ليفتح ويعرض مواضيعه.</p>
         <div id="isoCats" class="chaps"></div>
       </section>
       <section class="wrap more" aria-labelledby="moreT">
@@ -58,7 +60,7 @@
         <form id="ratingForm"><div class="stars" role="radiogroup" aria-label="اختيار تقييم الموقع"></div><label class="field-label" for="visitorTitle" data-i18n="titleLabel">الصفة / اللقب</label><select id="visitorTitle" class="field"></select><input id="visitorName" class="field" placeholder="الاسم اختياري" maxlength="60" /><textarea id="commentText" class="field" placeholder="اكتب ملاحظتك باختصار" maxlength="500"></textarea><button id="submitRatingBtn" class="cta main" type="submit">إرسال التقييم</button><button id="openComments" class="cta ghost" type="button">عرض آراء الزوار</button><p id="ratingStatus" class="status" aria-live="polite"></p></form>
       </section>
     </main>
-    <footer class="wrap"><p data-i18n="medicalAlertText"></p><p data-i18n="footerText"></p><p class="aw-foot"><a href="./calculator/" data-aw="calcApp">حاسبة الأنسولين المستقلة</a><a href="./admin/" rel="nofollow" data-aw="admin">الإدارة</a></p></footer>
+    <footer class="wrap"><p data-i18n="medicalAlertText"></p><p data-i18n="footerText"></p><p class="aw-foot"><a href="./calculator/" data-aw="calcApp">حاسبة الأنسولين المستقلة</a><button type="button" class="aw-inst" data-aw="install">ثبّت التطبيق</button><a href="./admin/" rel="nofollow" data-aw="admin">الإدارة</a></p></footer>
   </div>
 
   <div class="panel" id="isoModalWrap"><div class="scrim"></div>
@@ -73,6 +75,7 @@
   <script src="./assets/js/anwar-topics.js"></script>
   <script src="./assets/js/anwar-calc.js"></script>
   <script src="./assets/js/insulin-smart-orbit.js"></script>
+  <script src="./assets/js/anwar-install.js"></script>
   <script src="./assets/js/anwar-plus.js"></script>
 </body>
 </html>

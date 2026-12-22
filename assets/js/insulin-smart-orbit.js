@@ -328,8 +328,7 @@
   let fullQuizState = { index: 0, answers: [], done: false };
 
   // One pen per chapter; opening a pen shows its four topics.
-  const wide = window.matchMedia('(min-width:900px)').matches;
-  const openCats = new Set(wide ? CATEGORIES.map((c) => c.id) : [CATEGORIES[0].id]);
+  const openCats = new Set();
   const catOf = (itemId) => CATEGORIES.find((c) => c.icons.includes(itemId)) || CATEGORIES[0];
 
   function renderCats(refs) {
@@ -337,9 +336,9 @@
       const on = openCats.has(c.id);
       return `<section class="chap" style="--c:${c.accent}" data-cat="${c.id}">
         <h3><button type="button" class="pen" id="isoCat-${c.id}" aria-expanded="${on}" aria-controls="chap-${c.id}">
-          <span class="pen-win" aria-hidden="true">${ICONS[c.icon]}</span><span class="pen-name">${L(c.label)}</span><span class="pen-tip" aria-hidden="true"></span><span class="pen-cap" aria-hidden="true"></span>
+          <span class="pen-win" aria-hidden="true">${ICONS[c.icon]}</span><span class="pen-name">${L(c.label)}</span><span class="pen-tip" aria-hidden="true"></span><span class="pen-drop" aria-hidden="true"></span><span class="pen-cap" aria-hidden="true"></span>
         </button></h3>
-        <ul class="chap-list" id="chap-${c.id}"${on ? '' : ' hidden'}>${c.icons.map((id) => `<li><button type="button" class="iso-orbit-item" data-item="${id}">${ICONS[ITEMS[id].icon]}<span><b>${L(ITEMS[id].label)}</b><small>${L(ITEMS[id].desc)}</small></span></button></li>`).join('')}</ul>
+        <div class="chap-fold" id="chap-${c.id}"><ul class="chap-list">${c.icons.map((id) => `<li><button type="button" class="iso-orbit-item" data-item="${id}">${ICONS[ITEMS[id].icon]}<span><b>${L(ITEMS[id].label)}</b><small>${L(ITEMS[id].desc)}</small></span></button></li>`).join('')}</ul></div>
       </section>`;
     }).join('');
   }
@@ -348,7 +347,6 @@
     const on = force === undefined ? !openCats.has(id) : force;
     openCats[on ? 'add' : 'delete'](id);
     refs.rack.querySelector(`#isoCat-${id}`).setAttribute('aria-expanded', on);
-    refs.rack.querySelector(`#chap-${id}`).hidden = !on;
   }
 
   // The page behind an open panel cannot be reached by keyboard or screen reader

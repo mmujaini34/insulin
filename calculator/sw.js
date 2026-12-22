@@ -1,5 +1,5 @@
 /* Generated. Page: newest version when online, saved copy when offline. Files: saved copy, refreshed in the background. */
-const V='ins-calc-f8f3320f20',CORE=["./", "./manifest.webmanifest", "./anwar-config.js", "./anwar-calc.js", "./anwar-calc.css", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./fonts/fonts.css", "./fonts/readex-arabic.woff2", "./fonts/readex-latin.woff2"],SKIP=[];
+const V='ins-calc-393815c820',CORE=["./", "./manifest.webmanifest", "./anwar-config.js", "./anwar-calc.js", "./anwar-calc.css", "./anwar-install.js", "./anwar-install.css", "./dawn.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./fonts/fonts.css", "./fonts/readex-arabic.woff2", "./fonts/readex-latin.woff2"],SKIP=[];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ins-calc-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url),base=new URL('./',self.location).pathname;

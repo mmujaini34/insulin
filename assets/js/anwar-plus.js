@@ -7,11 +7,11 @@
     ar: { ph: 'ابحث: الحقن، التخزين، رمضان…', label: 'ابحث في الموسوعة', clear: 'مسح البحث', none: 'لا توجد نتائج. جرّب كلمة أقصر.', count: (n) => `${n} نتيجة`,
       calc: 'الحاسبة', conv: 'محوّل mg/dL ↔ mmol/L', ram: 'دليل رمضان', gateT: 'مرحباً بك في موسوعة الأنسولين', gateP: 'مشروع توعوي من إعداد الصيدلانية أنوار اللواتي. اكتب اسمك لنرحّب بك، أو ادخل مباشرة.',
       t: 'اللقب (اختياري)', n: 'الاسم (اختياري)', go: 'دخول', skip: 'دخول بدون اسم', priv: 'اسمك يبقى في جهازك ولا يُرسل. نحسب فقط عدد الزيارات والأقسام الأكثر دخولاً، بدون أسماء.',
-      titles: { none: 'بدون', mr: 'السيد', mrs: 'السيدة', dr_m: 'دكتور', dr_f: 'دكتورة' }, hi: 'مرحباً', back: 'أهلاً بعودتك', edit: 'تغيير الاسم', install: 'ثبّت التطبيق', off: 'أنت بدون إنترنت. المحتوى والحاسبة يعملان، أما الفيديو والتقييم فيحتاجان اتصالاً.', iosT: 'لتثبيت التطبيق على الآيفون: اضغط زر المشاركة في Safari، ثم «إضافة إلى الشاشة الرئيسية».', calcApp: 'حاسبة الأنسولين المستقلة', admin: 'الإدارة' },
+      titles: { none: 'بدون', mr: 'السيد', mrs: 'السيدة', dr_m: 'دكتور', dr_f: 'دكتورة' }, hi: 'مرحباً', back: 'أهلاً بعودتك', edit: 'تغيير الاسم', install: 'ثبّت التطبيق', off: 'أنت بدون إنترنت. المحتوى والحاسبة يعملان، أما الفيديو والتقييم فيحتاجان اتصالاً.', calcApp: 'حاسبة الأنسولين المستقلة', admin: 'الإدارة' },
     en: { ph: 'Search: injection, storage, Ramadan…', label: 'Search the guide', clear: 'Clear search', none: 'No results. Try a shorter word.', count: (n) => `${n} result${n === 1 ? '' : 's'}`,
       calc: 'Calculator', conv: 'mg/dL ↔ mmol/L converter', ram: 'Ramadan guide', gateT: 'Welcome to the Insulin Guide', gateP: 'An awareness project by Pharmacist Anwar Al Lawati. Enter your name for a personal welcome, or go straight in.',
       t: 'Title (optional)', n: 'Name (optional)', go: 'Enter', skip: 'Enter without a name', priv: 'Your name stays on your device and is never sent. We only count visits and the most opened sections, without names.',
-      titles: { none: 'None', mr: 'Mr.', mrs: 'Ms.', dr_m: 'Dr.', dr_f: 'Dr.' }, hi: 'Welcome', back: 'Welcome back', edit: 'Change name', install: 'Install the app', off: 'You are offline. The content and calculator work. Video and ratings need a connection.', iosT: 'To install on iPhone: tap Share in Safari, then “Add to Home Screen”.', calcApp: 'Standalone insulin calculator', admin: 'Admin' }
+      titles: { none: 'None', mr: 'Mr.', mrs: 'Ms.', dr_m: 'Dr.', dr_f: 'Dr.' }, hi: 'Welcome', back: 'Welcome back', edit: 'Change name', install: 'Install the app', off: 'You are offline. The content and calculator work. Video and ratings need a connection.', calcApp: 'Standalone insulin calculator', admin: 'Admin' }
   };
   const t = () => TX[lang()];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -102,12 +102,9 @@
     });
   }
 
-  /* ---------- install + offline ---------- */
-  let prompt = null; const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  function installButton() { const b = $('#awInstall'); if (!b) return; b.hidden = standalone || !(prompt || ios); b.onclick = async () => { if (prompt) { prompt.prompt(); await prompt.userChoice; prompt = null; installButton(); } else note(t().iosT); }; }
+  /* ---------- install + offline ---------- */ const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  function installButton() { document.querySelectorAll('#awInstall,[data-aw=install]').forEach((b) => { b.hidden = standalone; b.textContent = t().install; b.onclick = () => window.AnwarInstall.open(lang(), 'site'); }); }
   function note(m) { let n = $('.aw-note'); if (!n) { n = document.createElement('div'); n.className = 'aw-note'; n.setAttribute('role', 'status'); document.body.appendChild(n); } n.textContent = m; n.hidden = false; clearTimeout(note.t); note.t = setTimeout(() => { n.hidden = true; }, 9000); }
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; installButton(); });
   addEventListener('offline', () => note(t().off)); if (navigator.onLine === false) note(t().off);
   addEventListener('online', () => { const n = $('.aw-note'); if (n) n.hidden = true; });
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
