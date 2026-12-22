@@ -135,7 +135,7 @@ footer{padding-block:30px 40px;border-top:3px solid var(--ink);font-size:14px}fo
 
 /* ---- wide screens ---- */
 @media(min-width:900px){
-  .hero{grid-template-columns:1fr 340px;gap:64px;align-items:center;padding-top:12px}.hero-copy{padding-bottom:104px}.meter{width:340px}
+  .hero{grid-template-columns:1fr 340px;gap:64px;align-items:center;padding-top:12px}.hero-copy{padding-bottom:104px}.meter{width:340px;align-self:end}
   .rack{padding-top:72px}.chaps{grid-template-columns:1fr 1fr;gap:26px 48px;align-items:start}.pen{min-height:84px}.pen-name{font-size:22px}
   .more{display:grid;grid-template-columns:400px 1fr;gap:40px}.topics{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
   .rate{grid-template-columns:400px 1fr;gap:40px}
