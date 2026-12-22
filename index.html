@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#231F63" />
+  <meta name="description" content="موسوعة الأنسولين — منصة تعليمية طبية تفاعلية عن الأنسولين، أنواعه، الحقن، التخزين، السلامة، ومقاومة الأنسولين. إعداد الصيدلانية أنوار اللواتي." />
+  <title>موسوعة الأنسولين | مشروع أنوار</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/site-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preload" href="./assets/fonts/readex-arabic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./assets/css/anwar-calc.css" />
+  <link rel="stylesheet" href="./assets/css/app.css" />
+  <script src="./assets/js/anwar-config.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="top" id="home">
+      <div class="wrap bar">
+        <p class="brand"><strong data-i18n="brandTitle">موسوعة الأنسولين</strong><span data-i18n="brandSub">إعداد الصيدلانية أنوار اللواتي</span></p>
+        <div class="langs" role="group" aria-label="Language"><button class="lang-btn" type="button" data-lang="ar">العربية</button><button class="lang-btn" type="button" data-lang="en">English</button></div>
+      </div>
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">الأنسولين: مفتاح الطاقة في الجسم</h1>
+          <p data-i18n="heroLead"></p>
+          <div id="awTools"></div>
+        </div>
+        <form id="meter" class="meter" novalidate>
+          <h2 id="mT" data-i18n="meterQ">كم سكرك الآن؟</h2>
+          <div class="lcd"><input id="mVal" type="text" inputmode="decimal" autocomplete="off" maxlength="6" dir="ltr" placeholder="120" data-i18n-attr="aria-label:meterIn" aria-label="قراءة السكر" /></div>
+          <fieldset class="keys" dir="ltr"><legend class="aw-sr" data-i18n="meterUnit">وحدة القياس</legend>
+            <label><input type="radio" name="mUnit" value="mg" checked /><span>mg/dL</span></label><label><input type="radio" name="mUnit" value="mmol" /><span>mmol/L</span></label></fieldset>
+          <button type="submit" data-i18n="meterGo">افحص</button>
+          <p data-i18n="meterNote"></p>
+          <i class="strip" aria-hidden="true"></i>
+        </form>
+      </div>
+    </header>
+    <main>
+      <section class="wrap rack" aria-labelledby="rackT">
+        <h2 id="rackT" data-i18n="rackTitle">اختر الموضوع</h2>
+        <div id="isoCats" class="chaps"></div>
+      </section>
+      <section class="wrap more" aria-labelledby="moreT">
+        <div><h2 id="moreT" data-i18n="hubTitle">اقرأ أكثر</h2><p data-i18n="hubLead"></p><a class="pdf" href="./insulin.pdf" target="_blank" rel="noopener" data-i18n="pdfLink">دليل PDF</a></div>
+        <div id="topicGrid" class="topics"></div>
+      </section>
+      <section class="wrap about">
+        <h2 data-i18n="ownerName">الصيدلانية أنوار اللواتي</h2>
+        <p data-i18n="ownerText"></p>
+        <p class="about-meta"><span data-i18n="ownerJob"></span><span data-i18n="ownerCenter"></span></p>
+      </section>
+      <section id="rating" class="wrap rate" aria-labelledby="rateT">
+        <div><h2 id="rateT" data-i18n="ratingTitle">قيّم هذا الموقع</h2><p data-i18n="ratingLead"></p><div id="ratingStats" class="stats"></div></div>
+        <form id="ratingForm"><div class="stars" role="radiogroup" aria-label="اختيار تقييم الموقع"></div><label class="field-label" for="visitorTitle" data-i18n="titleLabel">الصفة / اللقب</label><select id="visitorTitle" class="field"></select><input id="visitorName" class="field" placeholder="الاسم اختياري" maxlength="60" /><textarea id="commentText" class="field" placeholder="اكتب ملاحظتك باختصار" maxlength="500"></textarea><button id="submitRatingBtn" class="cta main" type="submit">إرسال التقييم</button><button id="openComments" class="cta ghost" type="button">عرض آراء الزوار</button><p id="ratingStatus" class="status" aria-live="polite"></p></form>
+      </section>
+    </main>
+    <footer class="wrap"><p data-i18n="medicalAlertText"></p><p data-i18n="footerText"></p><p class="aw-foot"><a href="./calculator/" data-aw="calcApp">حاسبة الأنسولين المستقلة</a><a href="./admin/" rel="nofollow" data-aw="admin">الإدارة</a></p></footer>
+  </div>
+
+  <div class="panel" id="isoModalWrap"><div class="scrim"></div>
+    <div class="panel-card" id="isoModal" role="dialog" aria-modal="true">
+      <div class="panel-bar"><button type="button" id="isoModalBack" data-i18n="panelBack" hidden>رجوع</button><span id="isoModalChap"></span><button type="button" id="isoModalClose" data-i18n="closeBtn">إغلاق</button></div>
+      <div class="panel-body" id="isoModalBody"></div>
+    </div>
+  </div>
+  <section id="topicSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true"><div class="scrim" data-close-sheet></div><div class="panel-card"><div class="panel-bar"><span></span><button data-close-sheet type="button" data-i18n="closeBtn">إغلاق</button></div><div class="panel-body"><h2 id="sheetTitle" class="iso-modal-title"></h2><p id="sheetDesc" class="iso-modal-desc"></p><div id="sheetBody"></div></div></div></section>
+  <section id="videoModal" class="modal" role="dialog" aria-modal="true" aria-label="فيديو آلية الأنسولين" data-i18n-attr="aria-label:videoModalLabel" aria-hidden="true"><div class="scrim"></div><div class="video-inner"><div class="video-box"><button id="closeVideo" class="close-round" type="button" aria-label="إغلاق الفيديو" data-i18n-attr="aria-label:closeVideoLabel">×</button><video id="videoPlayer" controls playsinline preload="none" poster="./assets/cell_poster.jpg" tabindex="-1"></video><p id="videoMessage"></p></div></div></section>
+  <section id="commentsModal" class="modal" role="dialog" aria-modal="true" aria-label="آراء الزوار" aria-hidden="true"><div class="scrim"></div><div class="comments-card"><div class="comments-head"><h2 data-i18n="commentsTitle">آراء الزوار</h2><button id="closeComments" class="back" type="button" data-i18n="closeBtn">إغلاق</button></div><div id="commentsList" class="comments-list"></div></div></section>
+  <script src="./assets/js/anwar-topics.js"></script>
+  <script src="./assets/js/anwar-calc.js"></script>
+  <script src="./assets/js/insulin-smart-orbit.js"></script>
+  <script src="./assets/js/anwar-plus.js"></script>
+</body>
+</html>
