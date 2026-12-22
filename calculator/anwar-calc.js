@@ -26,7 +26,7 @@
       above: ['أعلى من الهدف المعتاد', 'اشرب الماء وسجّل القراءة، وأعد القياس لاحقاً. إذا تكرّر ذلك فراجع طبيبك. لا تعدّل الجرعة بنفسك.'],
       target: { before: 'الهدف المعتاد قبل الأكل: 80–130 mg/dL ‏(4.4–7.2 mmol/L)', after: 'الهدف المعتاد بعد الأكل: أقل من 180 mg/dL ‏(10 mmol/L)' },
       convT: 'اكتب في أي خانة، والثانية تتحوّل مباشرة.', convF: 'القاعدة: mg/dL ÷ 18 = mmol/L', refs: [['هبوط شديد', '54', '3.0'], ['هبوط', '70', '3.9'], ['ارتفاع يحتاج فحص كيتونات', '250', '13.9'], ['ارتفاع طارئ', '300', '16.7']], refH: ['الحالة', 'mg/dL', 'mmol/L'],
-      supT: 'يحسب عدد العبوات من جرعات وصفها طبيبك مسبقاً. لا يقترح جرعة.', sup: ['جرعة الصباح', 'جرعة الظهر', 'جرعة المساء', 'جرعة النوم', 'عدد الأيام', 'الوحدات في العبوة', 'نسبة الاحتياط %'], supGo: 'احسب العبوات', supEmpty: 'اكتب جرعة واحدة على الأقل.', supOut: (d, t, p) => `مجموع اليوم <b>${d}</b> وحدة · الإجمالي مع الاحتياط <b>${t}</b> وحدة<br>تحتاج <strong>${p}</strong> عبوة`
+      supT: 'يحسب عدد العبوات من جرعات وصفها طبيبك مسبقاً. لا يقترح جرعة.', sup: ['جرعة الصباح', 'جرعة الظهر', 'جرعة المساء', 'جرعة النوم', 'عدد الأيام', 'الوحدات في العبوة'], supGo: 'احسب العبوات', supEmpty: 'اكتب جرعة واحدة على الأقل.', supOut: (d, t, p) => `مجموع اليوم <b>${d}</b> وحدة · إجمالي المدة <b>${t}</b> وحدة<br>تحتاج <strong>${p}</strong> عبوة`
     },
     en: {
       tabs: ['Sugar check', 'Unit converter', 'Monthly supply'], tabsAria: 'Calculator tools',
@@ -49,7 +49,7 @@
       above: ['Above the usual target', 'Drink water, log the reading, and check again later. If this keeps happening, see your doctor. Do not change the dose yourself.'],
       target: { before: 'Usual target before meals: 80–130 mg/dL (4.4–7.2 mmol/L)', after: 'Usual target after meals: under 180 mg/dL (10 mmol/L)' },
       convT: 'Type in either box. The other one updates.', convF: 'Rule: mg/dL ÷ 18 = mmol/L', refs: [['Severe low', '54', '3.0'], ['Low', '70', '3.9'], ['High, check ketones', '250', '13.9'], ['Emergency high', '300', '16.7']], refH: ['State', 'mg/dL', 'mmol/L'],
-      supT: 'Works out packs from doses your doctor already prescribed. It does not suggest a dose.', sup: ['Morning dose', 'Noon dose', 'Evening dose', 'Bedtime dose', 'Number of days', 'Units per pack', 'Reserve %'], supGo: 'Calculate packs', supEmpty: 'Enter at least one dose.', supOut: (d, t, p) => `Daily total <b>${d}</b> units · total with reserve <b>${t}</b> units<br>You need <strong>${p}</strong> pack(s)`
+      supT: 'Works out packs from doses your doctor already prescribed. It does not suggest a dose.', sup: ['Morning dose', 'Noon dose', 'Evening dose', 'Bedtime dose', 'Number of days', 'Units per pack'], supGo: 'Calculate packs', supEmpty: 'Enter at least one dose.', supOut: (d, t, p) => `Daily total <b>${d}</b> units · total for the period <b>${t}</b> units<br>You need <strong>${p}</strong> pack(s)`
     }
   };
   const num = (s) => { // accepts Arabic-Indic digits and comma decimals
@@ -104,7 +104,7 @@
       </div>
       <div class="ac-pane" id="acPane-supply" role="tabpanel" aria-labelledby="acTab-supply" ${tab === 'supply' ? '' : 'hidden'}><form novalidate>
         <p class="ac-warn">${t.supT}</p>
-        <div class="ac-grid">${t.sup.map((l, i) => f('acS' + i, l, `<input id="acS${i}" type="text" inputmode="decimal" autocomplete="off" maxlength="5" dir="ltr" value="${['', '', '', '', '30', '300', '10'][i]}">`)).join('')}</div>
+        <div class="ac-grid">${t.sup.map((l, i) => f('acS' + i, l, `<input id="acS${i}" type="text" inputmode="decimal" autocomplete="off" maxlength="5" dir="ltr" value="${['', '', '', '', '30', '300'][i]}">`)).join('')}</div>
         <button type="submit" class="ac-btn">${t.supGo}</button>
         <div class="ac-out" id="acSupOut" role="status" aria-live="polite" hidden></div>
       </form></div></div>`;
@@ -144,9 +144,9 @@
     mm.addEventListener('input', () => { const v = num(mm.value); mg.value = v >= 0 ? String(Math.round(v * K)) : ''; });
     $('#acPane-supply').addEventListener('submit', (e) => {
       e.preventDefault();
-      const v = [0, 1, 2, 3, 4, 5, 6].map((i) => num($('#acS' + i).value)), o = $('#acSupOut');
-      const day = v.slice(0, 4).reduce((s, x) => s + (x || 0), 0), days = v[4] || 30, pack = v[5] || 300, res = v[6] >= 0 ? v[6] : 0;
-      const total = Math.ceil(day * days * (1 + res / 100) - 1e-9);
+      const v = [0, 1, 2, 3, 4, 5].map((i) => num($('#acS' + i).value)), o = $('#acSupOut');
+      const day = v.slice(0, 4).reduce((s, x) => s + (x || 0), 0), days = v[4] || 30, pack = v[5] || 300;
+      const total = Math.ceil(day * days - 1e-9);
       o.className = 'ac-out ' + (day > 0 ? 'is-info' : 'is-error');
       o.innerHTML = day > 0 ? `<p>${t.supOut(day, total, Math.ceil(total / pack))}</p>` : `<p>${t.supEmpty}</p>`;
       o.hidden = false;
