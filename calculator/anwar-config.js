@@ -7,14 +7,14 @@ window.ANWAR = (() => {
     const s = await r.text(); return s ? JSON.parse(s) : null;
   };
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  const title = () => store.get('anwar_title') || 'none';
+  try { for (const k of ['anwar_name', 'anwar_title', 'anwar_seen']) localStorage.removeItem(k); } catch (e) {} // left by the old welcome screen
   // Anonymous counters only: no name, no id, no readings are ever sent.
   const seen = new Set();
   const visit = (app) => {
     const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Muscat' }), k = 'anwar_last_' + app, last = store.get(k);
     if (last === today || navigator.onLine === false) return;
-    rpc('ins_visit', { p_app: app, p_title: title(), p_last: last || null }, true).then(() => store.set(k, today)).catch(() => {});
+    rpc('ins_visit', { p_app: app, p_title: 'none', p_last: last || null }, true).then(() => store.set(k, today)).catch(() => {});
   };
-  const open = (app, section) => { const id = app + section; if (seen.has(id) || navigator.onLine === false) return; seen.add(id); rpc('ins_open', { p_app: app, p_section: section, p_title: title() }, true).catch(() => seen.delete(id)); };
-  return { rpc, store, title, visit, open };
+  const open = (app, section) => { const id = app + section; if (seen.has(id) || navigator.onLine === false) return; seen.add(id); rpc('ins_open', { p_app: app, p_section: section, p_title: 'none' }, true).catch(() => seen.delete(id)); };
+  return { rpc, store, visit, open };
 })();

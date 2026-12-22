@@ -820,7 +820,7 @@
     refs.modalBack.addEventListener('click', () => openInfoCard(refs, activeItemId));
     refs.modalWrap.querySelector('.scrim').addEventListener('click', () => closeInfoCard(refs));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !document.querySelector('.sheet.open,.modal.open,.aw-gate')) closeInfoCard(refs);
+      if (e.key === 'Escape' && !document.querySelector('.sheet.open,.modal.open')) closeInfoCard(refs);
     });
     refs.modalBody.addEventListener('click', (e) => {
       const cta = e.target.closest('.iso-cta[data-tool]');
